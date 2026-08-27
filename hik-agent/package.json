@@ -1,0 +1,34 @@
+{
+  "name": "hik-agent",
+  "version": "1.0.0",
+  "description": "Hikvision ISAPI attendance poller (DS-K1T320EFWX-B)",
+  "type": "module",
+  "scripts": {
+    "smoke": "tsx src/scripts/smoke.ts",
+    "sync-employees": "tsx src/scripts/sync-employees.ts",
+    "minor-codes": "tsx src/scripts/minor-codes.ts",
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:isapi && npm run test:credentials && npm run test:control",
+    "test:isapi": "tsx test/isapi.test.ts",
+    "test:poller": "tsx test/poller.test.ts",
+    "derive-sessions": "tsx src/scripts/derive-sessions.ts",
+    "import-staff": "tsx src/scripts/import-staff.ts",
+    "test:sessions": "tsx test/sessions.test.ts",
+    "test:credentials": "tsx test/credentials.test.ts",
+    "test:control": "tsx test/control.test.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mongoose": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
